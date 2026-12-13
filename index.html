@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0d0b1b">
+    <title>Materi Database — XI RPL</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0d0b1b;
+            --surface: #19162e;
+            --surface2: #171a33;
+            --purple: #7658d8;
+            --purple-light: #b6a2ff;
+            --blue: #172b56;
+            --text: #f4f1ff;
+            --muted: #aaa5c2;
+            --line: #ffffff18;
+            --safe-left: env(safe-area-inset-left, 0px);
+            --safe-right: env(safe-area-inset-right, 0px)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            background: radial-gradient(ellipse at 75% 0%, #20234c 0, transparent 36%), var(--bg);
+            color: var(--text);
+            font: 16px/1.6 Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .wrap {
+            width: min(1120px, calc(100% - 48px));
+            margin-inline: auto;
+            padding-inline: var(--safe-left) var(--safe-right)
+        }
+
+        .top {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-weight: 800;
+            letter-spacing: .3px;
+            flex-shrink: 0
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 11px;
+            padding: 3px
+        }
+
+        .brand span {
+            color: var(--purple-light)
+        }
+
+        .brand small {
+            display: block;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: var(--muted)
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: clamp(14px, 3vw, 30px);
+            color: #c5c0d8;
+            font-size: 14px
+        }
+
+        nav a:hover {
+            color: #fff
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 10px 17px;
+            border-radius: 12px;
+            background: linear-gradient(120deg, var(--purple), #4b5fb5);
+            border: 1px solid #ffffff20;
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr);
+            align-items: center;
+            gap: clamp(28px, 5vw, 64px);
+            padding: clamp(56px, 10vw, 106px) 0 clamp(44px, 8vw, 78px)
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #c4b5fd;
+            background: #7658d827;
+            padding: 7px 12px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .7px
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            background: #75e0c0;
+            border-radius: 50%
+        }
+
+        h1 {
+            font-size: clamp(42px, 7.5vw, 76px);
+            line-height: 1.04;
+            letter-spacing: -.045em;
+            margin: 20px 0
+        }
+
+        h1 em {
+            font-style: normal;
+            color: #a991ff
+        }
+
+        .lead {
+            font-size: clamp(16px, 2vw, 18px);
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 27px 0 18px
+        }
+
+        .secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            border: 1px solid #ffffff24;
+            padding: 10px 17px;
+            border-radius: 12px;
+            color: #ded9ee
+        }
+
+        .small {
+            font-size: 12px;
+            color: #85809a
+        }
+
+        .hero-copy {
+            min-width: 0
+        }
+
+        .hero-art {
+            position: relative;
+            min-height: 410px;
+            display: grid;
+            place-items: center
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: min(78%, 340px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #6e4fd633;
+            filter: blur(65px)
+        }
+
+        .photo-card {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 340px);
+            padding: 14px;
+            border-radius: 30px;
+            border: 1px solid #ffffff20;
+            background: linear-gradient(145deg, #252044, #15162d 70%);
+            transform: rotate(3deg);
+            box-shadow: 0 30px 90px #0008
+        }
+
+        .photo-card img {
+            display: block;
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            object-position: center 34%;
+            border-radius: 20px
+        }
+
+        .photo-caption {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 3px 1px
+        }
+
+        .photo-caption strong {
+            display: block
+        }
+
+        .photo-caption small {
+            color: var(--muted)
+        }
+
+        .photo-badge {
+            flex: none;
+            font-size: 11px;
+            background: #7658d833;
+            color: #d5c9ff;
+            padding: 6px 9px;
+            border-radius: 9px
+        }
+
+        .float-note {
+            position: absolute;
+            z-index: 2;
+            background: #17162a;
+            border: 1px solid #ffffff22;
+            border-radius: 16px;
+            padding: 13px 16px;
+            box-shadow: 0 12px 40px #0006
+        }
+
+        .float-note.study {
+            right: -6px;
+            top: 55px;
+            color: #d6cbff;
+            font-weight: 700
+        }
+
+        .float-note.school {
+            left: -8px;
+            bottom: 42px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .float-note.school img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            background: white;
+            border-radius: 10px;
+            padding: 3px
+        }
+
+        .float-note.school small {
+            display: block;
+            color: var(--muted);
+            font-weight: 400
+        }
+
+        .section {
+            padding: 12px 0 76px;
+            scroll-margin-top: 20px
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 18px;
+            margin-bottom: 24px
+        }
+
+        .section-head h2 {
+            font-size: clamp(25px, 4vw, 31px);
+            margin: 0 0 5px;
+            letter-spacing: -.7px
+        }
+
+        .section-head p {
+            margin: 0;
+            color: var(--muted)
+        }
+
+        .label {
+            font-size: 12px;
+            color: #b6a2ff;
+            white-space: nowrap
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px
+        }
+
+        .card {
+            min-width: 0;
+            background: linear-gradient(145deg, #1d1a34, #151326);
+            border: 1px solid var(--line);
+            border-radius: 19px;
+            padding: 22px;
+            min-height: 190px;
+            transition: transform .2s, border-color .2s
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: #8068d766
+        }
+
+        .icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: #7859dc27;
+            color: #c3b5ff;
+            font-size: 20px;
+            margin-bottom: 14px
+        }
+
+        .card:nth-child(2) .icon,
+        .card:nth-child(5) .icon {
+            background: #335ba533;
+            color: #8eb6ff
+        }
+
+        .card h3 {
+            margin: 0 0 7px;
+            font-size: 17px
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .tag {
+            display: inline-block;
+            margin-top: 14px;
+            border-radius: 20px;
+            background: #ffffff0d;
+            padding: 4px 9px;
+            color: #c8c3d7;
+            font-size: 11px
+        }
+
+        .card-link {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 18px;
+            color: #c2b4ff;
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .card-link:hover,
+        .back-link:hover {
+            color: #fff
+        }
+
+        .lesson-list {
+            display: grid;
+            gap: 16px;
+            margin-top: 22px
+        }
+
+        .lesson {
+            scroll-margin-top: 20px;
+            background: linear-gradient(145deg, #19162f, #13152b);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: clamp(20px, 4vw, 32px);
+            min-width: 0
+        }
+
+        .lesson-kicker {
+            color: #b6a2ff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px
+        }
+
+        .lesson h3 {
+            font-size: clamp(21px, 3vw, 27px);
+            margin: 5px 0 12px
+        }
+
+        .lesson h4 {
+            margin: 22px 0 8px
+        }
+
+        .lesson p,
+        .lesson li {
+            color: #c6c1d8
+        }
+
+        .lesson ul {
+            padding-left: 22px
+        }
+
+        .lesson li+li {
+            margin-top: 5px
+        }
+
+        .lesson code {
+            font-family: Consolas, "Courier New", monospace;
+            color: #d0c2ff;
+            background: #ffffff0d;
+            padding: 2px 5px;
+            border-radius: 5px
+        }
+
+        .lesson pre {
+            overflow-x: auto;
+            max-width: 100%;
+            padding: 17px;
+            border: 1px solid #ffffff15;
+            border-radius: 13px;
+            background: #0d0c19;
+            color: #dcd6f1;
+            font: 13px/1.65 Consolas, "Courier New", monospace;
+            tab-size: 2
+        }
+
+        .lesson pre code {
+            padding: 0;
+            background: none;
+            color: inherit;
+            white-space: pre
+        }
+
+        .callout {
+            margin: 18px 0;
+            padding: 14px 16px;
+            border-left: 3px solid var(--purple-light);
+            border-radius: 0 10px 10px 0;
+            background: #7658d817;
+            color: #d4cfe2
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            margin: 18px 0;
+            border: 1px solid var(--line);
+            border-radius: 12px
+        }
+
+        .lesson table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px;
+            text-align: left
+        }
+
+        .lesson th,
+        .lesson td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .lesson th {
+            color: #c4b5fd;
+            background: #ffffff08
+        }
+
+        .relation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 18px 0
+        }
+
+        .relation-grid>div {
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            background: #ffffff06
+        }
+
+        .relation-grid strong {
+            color: #d4c9ff
+        }
+
+        .relation-grid p {
+            font-size: 14px;
+            margin-bottom: 0
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #b6a2ff;
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 20px 0 calc(20px + env(safe-area-inset-bottom, 0px));
+            color: #aaa5c2;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        @media(max-width:760px) {
+            .wrap {
+                width: calc(100% - 40px)
+            }
+
+            .top {
+                min-height: 68px
+            }
+
+            nav {
+                display: none
+            }
+
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 8px;
+                padding-top: 62px
+            }
+
+            .hero-copy {
+                max-width: 640px
+            }
+
+            .hero-art {
+                min-height: 380px
+            }
+
+            .photo-card {
+                width: min(76%, 340px)
+            }
+
+            .photo-card img {
+                height: 280px
+            }
+
+            .float-note.study {
+                right: 2%;
+                top: 32px
+            }
+
+            .float-note.school {
+                left: 2%;
+                bottom: 24px
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .section {
+                padding-bottom: 58px
+            }
+        }
+
+        @media(max-width:520px) {
+            body {
+                font-size: 15px
+            }
+
+            .wrap {
+                width: calc(100% - 32px)
+            }
+
+            .top {
+                min-height: 64px
+            }
+
+            .brand img {
+                width: 38px;
+                height: 38px
+            }
+
+            .brand small {
+                font-size: 9px
+            }
+
+            .top>.button {
+                min-height: 42px;
+                padding: 8px 12px;
+                font-size: 13px
+            }
+
+            .hero {
+                padding: 48px 0 36px;
+                gap: 0
+            }
+
+            h1 {
+                letter-spacing: -.04em
+            }
+
+            .actions {
+                gap: 9px
+            }
+
+            .button,
+            .secondary {
+                min-height: 46px
+            }
+
+            .hero-art {
+                min-height: 330px
+            }
+
+            .photo-card {
+                width: min(74%, 290px);
+                padding: 11px;
+                border-radius: 25px
+            }
+
+            .photo-card img {
+                height: 245px;
+                border-radius: 17px
+            }
+
+            .float-note {
+                padding: 10px 12px;
+                font-size: 13px
+            }
+
+            .float-note.school img {
+                width: 38px;
+                height: 38px
+            }
+
+            .float-note.study {
+                right: 0;
+                top: 20px
+            }
+
+            .float-note.school {
+                left: 0;
+                bottom: 19px
+            }
+
+            .section-head {
+                align-items: start;
+                flex-direction: column;
+                gap: 8px
+            }
+
+            .grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 12px
+            }
+
+            .relation-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 9px
+            }
+
+            .card {
+                min-height: 0;
+                padding: 20px
+            }
+
+            .section {
+                padding-bottom: 44px
+            }
+
+            footer {
+                flex-direction: column
+            }
+        }
+
+        @media(hover:none) {
+            .card:hover {
+                transform: none
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="top">
+            <a class="brand" href="#beranda" aria-label="DataBase, beranda"><img src="logo-sekolah.jpg"
+                    alt="Logo SMK Muhammadiyah 2">
+                <div>DATA<span>BASE</span><small>BELAJAR DATABASE · XI RPL</small></div>
+            </a>
+            <nav aria-label="Navigasi utama"><a href="#materi">Materi</a></nav>
+            <a class="button" href="#materi">Mulai belajar <span aria-hidden="true">&nbsp;↗</span></a>
+        </header>
+        <main id="beranda">
+            <section class="hero" aria-labelledby="judul">
+                <div class="hero-copy">
+                    <span class="eyebrow"><i class="dot" aria-hidden="true"></i> PROJECT AKHIR · KELAS XI RPL</span>
+                    <h1 id="judul">Kenali data.<br><em>Bangun sistem.</em></h1>
+                    <p class="lead">Tempat belajar konsep database secara ringkas dan terarah—dari tabel dan relasi
+                        sampai query SQL pertama.</p>
+                    <div class="actions"><a class="button" href="#materi">Jelajahi materi <span
+                                aria-hidden="true">&nbsp;→</span></a><a class="secondary" href="#materi">Lihat semua
+                            topik</a></div>
+                    <div class="small">Materi pembelajaran Database · SMK Muhammadiyah 2</div>
+                </div>
+                <div class="hero-art" aria-label="Foto siswa dan identitas sekolah">
+                    <div class="hero-glow"></div>
+                    <div class="float-note study">✦ Belajar terstruktur</div>
+                    <div class="photo-card"><img src="foto-siswa.jpg" alt="Foto siswa kelas XI RPL">
+                        <div class="photo-caption">
+                            <div><strong>Nama Siswa</strong><small>XI RPL · Database learner</small></div><span
+                                class="photo-badge">SMK</span>
+                        </div>
+                    </div>
+                    <div class="float-note school"><img src="logo-sekolah.jpg" alt="">
+                        <div><strong>SMK Muhammadiyah 2</strong><small>Project Akhir Semester</small></div>
+                    </div>
+                </div>
+            </section>
+            <section class="section" id="materi" aria-labelledby="judul-materi">
+                <div class="section-head">
+                    <div>
+                        <h2 id="judul-materi">Jelajahi materi</h2>
+                        <p>Konsep penting untuk mulai memahami database.</p>
+                    </div><span class="label">01 — 06 · MODUL</span>
+                </div>
+                <div class="grid">
+                    <article class="card">
+                        <div class="icon" aria-hidden="true">▦</div>
+                        <h3>Pengantar Database</h3>
+                        <p>Pengertian, fungsi, dan contoh penggunaan database dalam kehidupan sehari-hari.</p><span
+                            class="tag">Dasar</span><a class="card-link" href="materi/pengantar.html">Pelajari materi
+                            <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="card">
+                        <div class="icon" aria-hidden="true">▤</div>
+                        <h3>Tabel &amp; Atribut</h3>
+                        <p>Memahami baris, kolom, tipe data, dan cara menyusun informasi.</p><span class="tag">Struktur
+                            data</span><a class="card-link" href="materi/tabel.html">Pelajari materi <span
+                                aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="card">
+                        <div class="icon" aria-hidden="true">🔑</div>
+                        <h3>Primary Key</h3>
+                        <p>Kunci unik untuk mengenali setiap record pada sebuah tabel.</p><span class="tag">Kunci
+                            utama</span><a class="card-link" href="materi/primary-key.html">Pelajari materi <span
+                                aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="card">
+                        <div class="icon" aria-hidden="true">⛓</div>
+                        <h3>Relasi Tabel</h3>
+                        <p>Hubungkan data dengan relasi one-to-one, one-to-many, dan many-to-many.</p><span
+                            class="tag">Relasi</span><a class="card-link" href="materi/relasi.html">Pelajari materi
+                            <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="card">
+                        <div class="icon" aria-hidden="true">⌘</div>
+                        <h3>SQL Dasar</h3>
+                        <p>Kenali perintah SELECT, INSERT, UPDATE, dan DELETE.</p><span class="tag">Query</span><a
+                            class="card-link" href="materi/sql.html">Pelajari materi <span
+                                aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="card">
+                        <div class="icon" aria-hidden="true">◈</div>
+                        <h3>Normalisasi</h3>
+                        <p>Rapikan struktur data untuk mengurangi pengulangan dan anomali.</p><span
+                            class="tag">Perancangan</span><a class="card-link" href="materi/normalisasi.html">Pelajari
+                            materi <span aria-hidden="true">→</span></a>
+                    </article>
+                </div>
+
+            </section>
+        </main>
+        <footer><span>DATABASE · MATERI PEMBELAJARAN</span><span>AHMAD VINO ALPASHA XI RPL 1 · SMK MUHAMMADIYAH 2</span></footer>
+    </div>
+</body>
+
+</html>

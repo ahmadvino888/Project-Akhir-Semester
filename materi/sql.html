@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0d0b1b">
+    <title>SQL Dasar — Materi Database XI RPL</title>
+    <link rel="stylesheet" href="materi.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="top"><a class="brand" href="../index.html"><img src="../logo-sekolah.jpg" alt="">
+                <div>DATA<span>BASE</span><small>BELAJAR DATABASE · XI RPL</small></div>
+            </a><a class="home" href="../index.html#materi">← Daftar materi</a></header>
+        <main class="content">
+            <div class="crumb"><a href="../index.html">Beranda</a> / Materi / SQL Dasar</div>
+            <div class="kicker">MATERI 05 · BAHASA QUERY</div>
+            <h1>SQL Dasar</h1>
+            <p class="intro">SQL (Structured Query Language) digunakan untuk membaca dan mengelola data di database.
+                Empat operasi dasar sering disebut CRUD: Create, Read, Update, dan Delete.</p>
+            <section class="box">
+                <h2>Contoh perintah</h2>
+                <pre><code>-- Membaca data
+SELECT nama, id_kelas FROM siswa;
+
+-- Menambahkan data
+INSERT INTO siswa (id_siswa, nama, id_kelas)
+VALUES (103, 'Dina', 1);
+
+-- Mengubah data tertentu
+UPDATE siswa SET id_kelas = 2
+WHERE id_siswa = 103;
+
+-- Menghapus data tertentu
+DELETE FROM siswa WHERE id_siswa = 103;</code></pre>
+                <div class="callout"><strong>Perhatian:</strong> Gunakan <code>WHERE</code> saat mengubah atau menghapus
+                    baris tertentu. Tanpa kondisi yang sesuai, perintah dapat memengaruhi banyak baris.</div>
+                <h3>Mengurutkan hasil</h3>
+                <pre><code>SELECT nama, id_kelas
+FROM siswa
+ORDER BY nama ASC;</code></pre>
+                <p><code>ORDER BY</code> mengurutkan hasil; <code>ASC</code> berarti naik dan <code>DESC</code> berarti
+                    turun.</p>
+            </section>
+            <nav class="pager" aria-label="Navigasi materi"><a href="relasi.html">← Relasi Tabel</a><a
+                    href="../index.html#materi">Daftar semua materi</a><a href="normalisasi.html">Normalisasi →</a>
+            </nav>
+        </main>
+        <footer>DATABASE · MATERI PEMBELAJARAN · XI RPL</footer>
+    </div>
+</body>
+
+</html>
